@@ -1,11 +1,12 @@
 ---
 title: "2026 小火箭 (Shadowrocket) iOS 节点导入与规则分流新手实操指南"
-description: "专为 iPhone / iPad 用户打造的 Shadowrocket（小火箭）保姆级上手教程。图文详解美区 Apple ID 获取、节点一键订阅导入、配置规则分流与国内直连防断流方案。"
+description: "专为 iPhone 与 iPad 新手编写的 Shadowrocket（小火箭）iOS 完整实操指南！系统讲解美区 Apple ID 注册与正版购入避坑、机场订阅链接一键导入、节点延迟测试与自动选择、懒人分流规则配置以及微信/淘宝国内直连防断流技巧，轻松实现稳定低耗电科学上网。"
 pubDate: 2026-06-25
 author: "云机场技术组"
 tags: ["Shadowrocket", "小火箭", "iOS客户端", "客户端教程", "规则分流"]
 badge: "iOS 首选"
 category: "client"
+coverImage: "/images/posts/shadowrocket-ios-setup.webp"
 faqs:
   - q: "用美区 Apple ID 购买下载小火箭后，切回我原本的国区账号还能正常使用和更新吗？"
     a: "可以正常使用。在 App Store 切回国区账号后，已安装的小火箭节点配置和后台运行完全不受影响；唯独后续小火箭版本更新时，App Store 会弹窗提示输入该美区账号的密码进行验证更新。"

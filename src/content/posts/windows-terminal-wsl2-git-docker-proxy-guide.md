@@ -1,11 +1,12 @@
 ---
-title: "Windows 终端与 WSL2 科学上网全攻略：解决 Git、Docker、Cursor 与 Claude Code 代理不生效问题"
-description: "深度解决 Windows 终端代理、WSL2 科学上网断连、Git 443 超时、Docker 拉取镜像失败及 Cursor/Claude Code 无法连接问题，附带 TUN 模式与 Mirrored 镜像网络配置。"
+title: "Windows 终端与 WSL2 代理攻略：Git/Docker/Cursor/Claude 排查"
+description: "一站式解决 Windows 终端代理不生效、WSL2 断连、GitHub/Git 443 超时、Docker 拉取失败及 Cursor/Claude Code 报错！详解 HTTP_PROXY 环境变量、Mirrored 镜像网络、Clash TUN 接管与回环放行配置。"
 pubDate: 2026-12-01
 author: "云机场技术组"
 tags: ["WSL2科学上网", "终端代理", "Git代理", "Docker代理", "TUN模式", "Cursor"]
 badge: "硬核实战"
 category: "client"
+coverImage: "/images/posts/wsl2-proxy-flow.webp"
 faqs:
   - q: "为什么开启了 Clash 系统代理，PowerShell、Git 和 WSL2 依然提示 Connection timed out？"
     a: "Windows 系统代理（System Proxy）仅写入注册表供浏览器和少数 WinINet 应用读取，命令行工具（curl、git、npm、pip）以及运行在独立虚拟交换机中的 WSL2 默认完全忽略系统代理。解决方式是开启客户端 TUN 模式接管底层网卡，或显式注入 HTTP_PROXY / HTTPS_PROXY 环境变量。"

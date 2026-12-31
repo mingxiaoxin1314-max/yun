@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AirportCard from '../../components/AirportCard.astro';
+import { airports } from '../../data/airports';
+
+const canonicalUrl = 'https://yunjichang.vip/reviews/';
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  'name': '2026 机场深度评测总览 - 云机场 (yunjichang.vip)',
+  'description': '逐家拆解 10 款主流 IPLC/IEPL 专线机场的晚高峰带宽、延迟、套餐性价比、优惠码、客观优缺点及适用人群。',
+  'url': canonicalUrl,
+  'mainEntity': {
+    '@type': 'ItemList',
+    'itemListElement': airports.map((airport) => ({
+      '@type': 'ListItem',
+      'position': airport.rank,
+      'name': `${airport.name}评测`,
+      'url': `https://yunjichang.vip/reviews/${airport.id}/`,
+    })),
+  },
+};
+---
+
+<Layout
+  title="2026 单机场深度评测库 | 云机场"
+  description="云机场 2026 机场深度评测总览：逐家拆解云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速、可信云、速界、边缘节点与快狸等 10 家 IPLC/IEPL 专线机场的晚高峰带宽、延迟、月付价格、专属优惠码、真实优缺点及防跑路选购建议，支持横向对比。"
+  keywords="机场评测, 机场怎么样, 专线机场对比, 机场优惠码, 云界线评测, 大佬云评测, 2026机场推荐"
+  canonical={canonicalUrl}
+  schema={listSchema}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-teal-50/50 via-white to-slate-50 py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <nav class="flex justify-center items-center gap-2 text-xs text-slate-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-teal-600 transition-colors">首页</a>
+        <span>/</span>
+        <span class="text-slate-800 font-medium">机场深度评测</span>
+      </nav>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-50 border border-teal-200/80 text-teal-800 mb-4 shadow-sm font-mono">
+        INDIVIDUAL REVIEWS
+      </span>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+        2026 单机场 <span class="bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 bg-clip-text text-transparent">深度评测库</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        拒绝只吹不踩的软文。每家机场单独成页，拆解晚高峰速率、延迟、套餐成本、真实优缺点、适合/不适合人群以及月付防跑路建议。
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <!-- Quick Comparison Table -->
+    <section class="mb-12 overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr>
+            <th class="py-3 px-4 font-bold">排名</th>
+            <th class="py-3 px-4 font-bold">机场名称</th>
+            <th class="py-3 px-4 font-bold">线路类型</th>
+            <th class="py-3 px-4 font-bold">晚高峰带宽</th>
+            <th class="py-3 px-4 font-bold">延迟</th>
+            <th class="py-3 px-4 font-bold">月付起步</th>
+            <th class="py-3 px-4 font-bold">优惠码</th>
+            <th class="py-3 px-4 font-bold">详情</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {airports.map((a) => (
+            <tr class="hover:bg-teal-50/30 transition-colors">
+              <td class="py-3 px-4 font-mono font-bold text-slate-500">#{a.rank}</td>
+              <td class="py-3 px-4 font-bold text-slate-900">
+                <a href={`/reviews/${a.id}/`} class="hover:text-teal-600 transition-colors">{a.name}</a>
+              </td>
+              <td class="py-3 px-4 text-slate-600">{a.lineType}</td>
+              <td class="py-3 px-4 font-mono text-emerald-700 font-semibold">{a.speed}</td>
+              <td class="py-3 px-4 font-mono text-teal-700">{a.latency}</td>
+              <td class="py-3 px-4 font-bold text-slate-900">{a.price}</td>
+              <td class="py-3 px-4 font-mono text-amber-800">{a.coupon || '—'}</td>
+              <td class="py-3 px-4">
+                <a href={`/reviews/${a.id}/`} class="text-teal-600 hover:text-teal-700 font-bold whitespace-nowrap">
+                  评测 →
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {airports.map((airport) => (
+        <AirportCard {...airport} />
+      ))}
+    </div>
+  </div>
+</Layout>

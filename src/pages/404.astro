@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="页面未找到 (404) | 云机场"
+  description="抱歉，您访问的页面不存在或已被移动。您可以返回首页查看 2026 机场测速排行榜，或进入技术专栏库浏览客户端配置与专线科普教程。"
+  robots="noindex, follow"
+>
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-teal-50 border border-teal-200 text-teal-700 font-black font-mono text-2xl mb-6">
+      404
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+      页面未找到或已迁移
+    </h1>
+    <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+      您请求的链接可能已失效、拼写有误，或文章地址已重构。请通过下方入口继续浏览云机场的核心内容。
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors shadow-sm"
+      >
+        返回首页
+      </a>
+      <a
+        href="/#ranking"
+        class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors shadow-sm"
+      >
+        2026 机场测速榜
+      </a>
+      <a
+        href="/posts/"
+        class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition-colors shadow-sm"
+      >
+        技术专栏库
+      </a>
+    </div>
+  </section>
+</Layout>

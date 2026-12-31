@@ -1,11 +1,12 @@
 ---
-title: "Apple TV (tvOS) 科学上网配置全攻略：免软路由实现电视端 YouTube/Netflix 4K HDR 极速播放"
-description: "免去工控机与旁路由复杂配置，tvOS 17/18 原生系统代理实战教程！详解 Shadowrocket 与 Sing-box 电视端安装、节点一键同步分流及杜比视界高码率选线避坑。"
+title: "Apple TV (tvOS) 科学上网攻略：免软路由看 YouTube/Netflix 4K"
+description: "免旁路由的 Apple TV (tvOS 17/18) 原生代理全攻略！详解电视端 Shadowrocket 与 Sing-box 安装、外区 Apple ID 准备、节点一键同步与分流规则，助你畅看 YouTube 与 Netflix 4K HDR 杜比视界并避开选线卡顿。"
 pubDate: 2026-11-10
 author: "云机场技术组"
 tags: ["AppleTV", "tvOS", "电视端科学上网", "Shadowrocket", "Netflix4K", "家庭影院"]
 badge: "大屏实战"
 category: "router"
+coverImage: "/images/posts/apple-tv-tvos-proxy-setup.webp"
 faqs:
   - q: "Apple TV 必须使用美区 Apple ID 才能下载客户端吗？在 iPhone 购买过的小火箭还需要在电视端重复付费吗？"
     a: "必须登录美区、日区或港区等海外 Apple ID 的 App Store 才能搜到相关客户端。如果您此前已在 iPhone 或 iPad 的美区 Apple ID 上购买过 Shadowrocket（小火箭）或 Surge，在 Apple TV 上直接登录同一个海外 Apple ID 即可在「已购项目 (Purchased)」中免费下载，完全不需要二次付费。"

@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const canonicalUrl = 'https://yunjichang.vip/clients/';
+
+const clients = [
+  {
+    platform: 'Windows',
+    name: 'Clash Verge Rev',
+    core: 'Mihomo (Clash Meta)',
+    protocols: 'VLESS-Reality / Hysteria 2 / TUIC / SS / Trojan',
+    cost: '免费开源',
+    officialUrl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
+    guideUrl: '/posts/clash-verge-tutorial/',
+    guideLabel: 'Clash Verge Rev 教程',
+    note: '当前 Windows 主流首选，支持 TUN 虚拟网卡与规则分流。',
+  },
+  {
+    platform: 'macOS',
+    name: 'Clash Verge Rev / Surge 5',
+    core: 'Mihomo / 原生引擎',
+    protocols: 'VLESS / Hysteria 2 / SS / Trojan',
+    cost: '开源免费 / Surge 付费',
+    officialUrl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
+    guideUrl: '/posts/mac-surge-clash-singbox-comparison/',
+    guideLabel: 'Mac 三大客户端选型',
+    note: '普通用户选 Clash Verge Rev；重度开发与续航敏感用户可评估 Surge 5。',
+  },
+  {
+    platform: '跨平台 (Win/Mac/Linux/iOS/Android)',
+    name: 'Sing-box',
+    core: 'Sing-box 原生核心',
+    protocols: 'VLESS / Hysteria 2 / TUIC / ShadowTLS',
+    cost: '免费开源',
+    officialUrl: 'https://github.com/SagerNet/sing-box/releases',
+    guideUrl: '/posts/sing-box-full-guide/',
+    guideLabel: 'Sing-box 全平台指南',
+    note: '新一代轻量通用核心，对新协议支持极快，适合进阶玩家。',
+  },
+  {
+    platform: 'iOS / iPadOS',
+    name: 'Shadowrocket (小火箭)',
+    core: '闭源商业应用',
+    protocols: 'VLESS / Hysteria 2 / TUIC / SS / Trojan',
+    cost: 'App Store 付费 ($2.99)',
+    officialUrl: 'https://apps.apple.com/us/app/shadowrocket/id932747118',
+    guideUrl: '/posts/shadowrocket-ios-tutorial/',
+    guideLabel: '小火箭 iOS 实操教程',
+    note: '需使用外区（如美区）Apple ID 正版购入，切勿登录来源不明共享账号。',
+  },
+  {
+    platform: 'Apple TV (tvOS 17/18)',
+    name: 'Shadowrocket / Sing-box tvOS',
+    core: '原生系统代理',
+    protocols: 'VLESS / Hysteria 2 / SS / Trojan',
+    cost: '已购小火箭免二次付费 / 开源',
+    officialUrl: 'https://apps.apple.com/us/app/shadowrocket/id932747118',
+    guideUrl: '/posts/apple-tv-tvos-proxy-setup-guide/',
+    guideLabel: 'Apple TV 配置全攻略',
+    note: '免软路由方案，直接在电视端完成分流并播放 4K HDR。',
+  },
+  {
+    platform: '软路由 (OpenWrt / iStoreOS)',
+    name: 'Passwall / OpenClash',
+    core: 'Mihomo / Xray / Sing-box',
+    protocols: 'VLESS / Hysteria 2 / SS / Trojan',
+    cost: '免费开源插件',
+    officialUrl: 'https://github.com/xiaorouji/openwrt-passwall',
+    guideUrl: '/posts/openwrt-passwall-bypass-gateway/',
+    guideLabel: 'OpenWrt 旁路由实战',
+    note: '适合家庭局域网多设备无感分流（电视、主机、平板免装客户端）。',
+  },
+];
+
+const faqs = [
+  {
+    q: '原版 Clash for Windows 还能用吗？应该下载哪个？',
+    a: '原版 Clash for Windows 早已停止维护且不支持 VLESS-Reality、Hysteria 2 等新协议。桌面端建议改用持续维护的 Clash Verge Rev（基于 Mihomo 内核）或 Sing-box，并务必只从官方 GitHub Release 下载。',
+  },
+  {
+    q: '为什么不能从不明网盘或第三方网站下载代理客户端？',
+    a: '第三方二次打包的客户端可能植入木马、窃取机场订阅链接或劫持流量。请始终通过 GitHub 官方仓库 Release 或正规 App Store 获取安装包。',
+  },
+  {
+    q: '客户端导入订阅后节点全部 Timeout 怎么办？',
+    a: '优先检查操作系统时间是否同步（误差超过 60 秒会导致 TLS 握手失败），其次确认内核已切至 Mihomo。完整排查请查看站内 Clash 订阅报错排查手册。',
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    { '@type': 'ListItem', 'position': 1, 'name': '首页', 'item': 'https://yunjichang.vip/' },
+    { '@type': 'ListItem', 'position': 2, 'name': '客户端下载与选型', 'item': canonicalUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map((item) => ({
+    '@type': 'Question',
+    'name': item.q,
+    'acceptedAnswer': { '@type': 'Answer', 'text': item.a },
+  })),
+};
+---
+
+<Layout
+  title="全平台科学上网客户端官方下载与选型总表 (2026) | 云机场"
+  description="汇总 2026 年 Windows、macOS、iOS、Apple TV 与 OpenWrt 主流科学上网客户端官方下载地址与选型表：对比 Clash Verge Rev、Sing-box、Shadowrocket 小火箭、Surge 5 与 Passwall 的协议与内核差异，附教程及避坑提醒。"
+  keywords="Clash Verge Rev下载, Sing-box下载, Shadowrocket小火箭, 科学上网客户端, Mihomo内核, OpenWrt Passwall, 官方下载"
+  canonical={canonicalUrl}
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-teal-50/50 via-white to-slate-50 py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <nav class="flex justify-center items-center gap-2 text-xs text-slate-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-teal-600 transition-colors">首页</a>
+        <span>/</span>
+        <span class="text-slate-800 font-medium">客户端下载与选型</span>
+      </nav>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-50 border border-teal-200/80 text-teal-800 mb-4 font-mono">
+        OFFICIAL CLIENTS HUB
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+        全平台科学上网客户端 <span class="text-teal-700">官方下载与选型总表</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        只收录 GitHub 开源仓库 Release 与正规 App Store 官方入口，拒绝来路不明的二次打包安装包。按你的设备直接选型并跳转站内对应配置教程。
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <!-- Clients Table -->
+    <section class="overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[780px]">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr>
+            <th class="py-3.5 px-4 font-bold">平台</th>
+            <th class="py-3.5 px-4 font-bold">推荐客户端</th>
+            <th class="py-3.5 px-4 font-bold">内核/协议支持</th>
+            <th class="py-3.5 px-4 font-bold">费用</th>
+            <th class="py-3.5 px-4 font-bold">官方来源</th>
+            <th class="py-3.5 px-4 font-bold">配套教程</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {clients.map((c) => (
+            <tr class="hover:bg-teal-50/30 transition-colors">
+              <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{c.platform}</td>
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-teal-800">{c.name}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">{c.note}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <div class="text-xs font-mono text-slate-700">{c.core}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">{c.protocols}</div>
+              </td>
+              <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">{c.cost}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <a
+                  href={c.officialUrl}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  class="text-teal-700 hover:text-teal-800 font-bold underline decoration-teal-300"
+                >
+                  官方下载 ↗
+                </a>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <a href={c.guideUrl} class="text-slate-800 hover:text-teal-600 font-semibold">
+                  {c.guideLabel} →
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Safety Callout -->
+    <section class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 text-sm text-amber-950 leading-relaxed">
+      <strong>安全下载与排障提示：</strong>
+      下载完成后若出现订阅导入失败、HTTP 403 或节点全部 Timeout，请直接查看
+      <a href="/posts/clash-subscription-import-error-fix/" class="font-bold text-teal-800 underline">Clash Verge Rev 订阅导入失败与 Timeout 排查手册</a>
+      ；如需为 Windows 终端、WSL2、Git 或 Docker 接管流量，请查看
+      <a href="/posts/windows-terminal-wsl2-git-docker-proxy-guide/" class="font-bold text-teal-800 underline">Windows 终端与 WSL2 代理全攻略</a>。
+    </section>
+
+    <!-- FAQ -->
+    <section class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-sm">
+      <h2 class="text-lg font-bold text-slate-900 mb-4">客户端下载与选型 FAQ</h2>
+      <div class="space-y-3">
+        {faqs.map((faq, idx) => (
+          <details class="group bg-slate-50 border border-slate-200/80 rounded-xl p-4 open:border-teal-500/60">
+            <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none text-sm">
+              <span>Q{idx + 1}. {faq.q}</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2.5">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>

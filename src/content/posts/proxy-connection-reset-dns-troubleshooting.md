@@ -1,11 +1,12 @@
 ---
 title: "节点测速正常但打不开网页？10054 报错与 DNS 污染治理深度排查指南"
-description: "节点延迟几毫秒但浏览器打不开网页、报 10054 Connection Reset 甚至断网？深度解析系统代理冲突、Tun 网卡接管、Fake-IP 机制与 DNS 污染终极修复方案。"
+description: "节点延迟测速只有几十毫秒，但浏览器却打不开网页、频繁报 10054 Connection Reset 甚至整机断网？本文按网络协议栈从底层到应用层逐项排查：系统代理端口冲突、TUN 虚拟网卡路由接管、Fake-IP 模式兼容性、DNS 污染劫持与系统时间偏差，帮你一次彻底根治断连故障。"
 pubDate: 2026-11-06
 author: "云机场技术组"
 tags: ["故障排查", "10054报错", "DNS污染", "Fake-IP", "Tun模式", "Clash报错"]
 badge: "排障指南"
 category: "client"
+coverImage: "/images/posts/dns-10054-troubleshooting.webp"
 faqs:
   - q: "为什么节点在客户端里测速正常（延迟几十毫秒），但浏览器打开 Google 却提示 ERR_CONNECTION_RESET 或 10054？"
     a: "客户端内的“测速（Ping）”通常只测试了你本地与机场中转入口服务器之间的 TCP 握手延迟，并不代表落地机房到目标网站（如 Google/OpenAI）的链路通畅。一旦中转服务器与海外落地节点之间的隧道断开、或者出口 IP 被目标站点防火墙强行重置（RST），就会发生测速看似正常但浏览器报 10054 的假死现象。"

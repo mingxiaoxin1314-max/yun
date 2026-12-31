@@ -1,11 +1,12 @@
 ---
 title: "软路由 OpenWrt / iStoreOS 旁路由透明代理实战配置：家庭局域网设备免客户端分流"
-description: "详解工控机与迷你主机安装 OpenWrt / iStoreOS 作为旁路由的完整配置流程。实现 Apple TV、Switch、PS5、电视盒子等局域网设备全局无感科学上网与智能分流。"
+description: "手把手教你用工控机或迷你主机部署 OpenWrt / iStoreOS 旁路由与 Passwall 透明代理，涵盖静态 IP 与网关/DNS 设置、关闭多余 DHCP 防冲突及国内直连分流策略。无需逐台安装客户端，即可让 Apple TV、Switch、PS5 与电视盒子等家庭局域网设备无感高速出海。"
 pubDate: 2026-05-18
 author: "云机场技术组"
 tags: ["软路由", "OpenWrt", "iStoreOS", "旁路由", "Passwall", "透明代理"]
 badge: "硬核实战"
 category: "router"
+coverImage: "/images/posts/openwrt-bypass-gateway-topology.webp"
 faqs:
   - q: "旁路由宕机或关机重启时，会不会导致全家人的手机、电视彻底断网？"
     a: "采用单网口旁路由拓扑时绝对不会断网。因为家庭 DHCP 服务依然由主路由全权接管，只有你手动把网关改成旁路由 IP 的特定设备（如 Apple TV）会短暂失去代理，其余家庭成员的正常宽带上网完全零影响。"

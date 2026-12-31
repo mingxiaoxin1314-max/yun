@@ -1,11 +1,12 @@
 ---
 title: "ChatGPT 与 Netflix 4K 流媒体解锁专线机场选购避坑指南 (2026实测)"
-description: "为什么很多机场无法使用 ChatGPT 和 Claude？如何判断节点是否为原生住宅 IP 及 Netflix 非自制剧解锁？手把手教你挑选稳定解锁专线。"
+description: "为什么很多便宜机场打不开 ChatGPT、Claude 或只能看 Netflix 自制剧？本文深度拆解广播 IP、数据中心 IP 与原生住宅 ISP 的风控差异，教你用检测指标快速筛查解锁能力、配合客户端分流规则避免账号封禁，并附 2026 稳定解锁 IPLC 专线选购避坑清单。"
 pubDate: 2026-11-02
 author: "云机场技术组"
 tags: ["流媒体解锁", "ChatGPT专线", "机场推荐", "IPLC专线"]
 badge: "选购指南"
 category: "unlock"
+coverImage: "/images/posts/chatgpt-netflix-unlock-guide.webp"
 faqs:
   - q: "为什么节点标注了支持解锁，但打开 ChatGPT 依然提示 Access Denied？"
     a: "多半由两点导致：1. 浏览器保留了之前被拉黑 IP 的 Cookie 缓存，建议使用无痕模式（Incognito）或清除 OpenAI 站点的全部 LocalStorage 缓存；2. 客户端分流规则未生效，导致 OpenAI 的 WebSocket 流量回落到了未解锁的默认直连节点上，请确保客户端规则模式中 OpenAI 走专属解锁节点。"

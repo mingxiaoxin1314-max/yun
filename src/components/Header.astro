@@ -1,10 +1,10 @@
 ---
 const navItems = [
   { label: '首页推荐', href: '/' },
-  { label: '机场测速榜', href: '/#ranking' },
+  { label: '机场评测', href: '/reviews/' },
+  { label: '客户端下载', href: '/clients/' },
+  { label: '避坑状态', href: '/status/' },
   { label: '技术专栏库', href: '/posts/' },
-  { label: '协议评测', href: '/posts/vless-hysteria2-tuic-protocols/' },
-  { label: '避坑FAQ', href: '/#faq' },
   { label: '关于本站', href: '/about/' },
 ];
 ---
@@ -53,15 +53,58 @@ const navItems = [
       ))}
     </nav>
 
-    <!-- Quick CTA -->
-    <div class="flex items-center gap-3">
+    <!-- Quick CTA & Mobile Menu Toggle -->
+    <div class="flex items-center gap-2.5">
       <a 
         href="/#ranking" 
-        class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-all shadow-md shadow-teal-600/20 hover:shadow-teal-600/30"
+        class="inline-flex items-center justify-center px-3.5 sm:px-4 py-2 text-xs font-bold rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-all shadow-md shadow-teal-600/20 hover:shadow-teal-600/30"
       >
         <span>实时测速榜单</span>
       </a>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-teal-600 hover:bg-slate-100 border border-slate-200 transition-colors"
+        aria-label="展开导航菜单"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
     </div>
   </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 shadow-sm" aria-label="移动端导航">
+    <div class="flex flex-col space-y-1">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
 </header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>
 

@@ -34,8 +34,8 @@ const collectionSchema = {
 ---
 
 <Layout
-  title="评测专栏与技术指南库 | 机场选购、协议原理与客户端教程 - 云机场 (yunjichang.vip)"
-  description="云机场技术专栏库：涵盖 Clash Verge、Sing-box、小火箭 Shadowrocket 全客户端配置教程，IPLC 与 BGP 专线晚高峰实测，以及 ChatGPT 与 Netflix 4K 原生解锁深度指南。"
+  title="技术专栏与科学上网指南库 | 云机场"
+  description="云机场技术专栏与科学上网知识库：收录 Clash Verge Rev、Sing-box、Shadowrocket 小火箭、Surge 5 与 OpenWrt 旁路由完整教程，详解 IPLC 专线与 BGP 中转区别、10054 报错及 DNS 污染排查、ChatGPT/Netflix 解锁实战。"
   keywords="科学上网教程, 机场评测专栏, Clash配置教程, Sing-box教程, 小火箭导入, IPLC专线原理, 梯子选购指南, 云机场"
   canonical={canonicalUrl}
   schema={collectionSchema}
@@ -89,8 +89,11 @@ const collectionSchema = {
         ))}
       </div>
 
-      <div class="text-xs text-slate-500">
-        按发布时间倒序排列
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <a href="/category/client/" class="text-teal-700 hover:underline font-semibold">客户端</a>
+        <a href="/category/protocol/" class="text-teal-700 hover:underline font-semibold">协议原理</a>
+        <a href="/category/unlock/" class="text-teal-700 hover:underline font-semibold">流媒体/AI</a>
+        <a href="/category/router/" class="text-teal-700 hover:underline font-semibold">软路由</a>
       </div>
     </div>
 

@@ -1,0 +1,47 @@
+# 云机场 (yunjichang.vip)
+
+> 专注于 2026 跨境网络专线性能评测、主流抗封锁协议（VLESS-Reality、Hysteria 2、TUIC）科普、全平台代理客户端配置教程与流媒体/AI 工具解锁避坑指南。
+
+## 核心入口
+- [首页与 2026 机场测速榜](https://yunjichang.vip/)
+- [2026 单机场深度评测库](https://yunjichang.vip/reviews/)
+- [全平台客户端官方下载与选型总表](https://yunjichang.vip/clients/)
+- [机场存活状态观察与避坑黑名单](https://yunjichang.vip/status/)
+- [技术评测专栏库](https://yunjichang.vip/posts/)
+- [关于我们与评测准则](https://yunjichang.vip/about/)
+- [RSS 订阅源](https://yunjichang.vip/rss.xml)
+
+## 专题分类页
+- [客户端教程专题](https://yunjichang.vip/category/client/)
+- [协议原理与专线解析](https://yunjichang.vip/category/protocol/)
+- [流媒体与 AI 解锁专题](https://yunjichang.vip/category/unlock/)
+- [软路由与透明代理专题](https://yunjichang.vip/category/router/)
+
+## 单机场深度评测
+- [云界线评测](https://yunjichang.vip/reviews/yunjiexian/)
+- [大佬云评测](https://yunjichang.vip/reviews/dalaoyun/)
+- [环球梯评测](https://yunjichang.vip/reviews/huanqiuti/)
+- [闪电鼠评测](https://yunjichang.vip/reviews/shandianshu/)
+- [榴莲云评测](https://yunjichang.vip/reviews/liulianyun/)
+- [神行加速评测](https://yunjichang.vip/reviews/shenxing/)
+- [可信云评测](https://yunjichang.vip/reviews/kexin/)
+- [速界评测](https://yunjichang.vip/reviews/sujie/)
+- [边缘节点评测](https://yunjichang.vip/reviews/bianyuan/)
+- [快狸评测](https://yunjichang.vip/reviews/kuaili/)
+
+## 精选技术专栏
+- [Clash Verge Rev 订阅导入失败、报错 403 与节点全部 Timeout 排查手册](https://yunjichang.vip/posts/clash-subscription-import-error-fix/): 按现象排查下载失败、HTTP 403、全部超时及防泄密建议。
+- [按量计费与不限时备用机场怎么选](https://yunjichang.vip/posts/pay-as-you-go-backup-airport-guide/): 主力专线 + 冷备双订阅防失联架构与管理方法。
+- [2026 便宜月付机场推荐与 15 元内入门专线选购指南](https://yunjichang.vip/posts/cheap-monthly-airport-guide/): 拆解合理定价区间、避坑诈骗套路与入门月付套餐对比。
+- [Windows 终端与 WSL2 科学上网全攻略](https://yunjichang.vip/posts/windows-terminal-wsl2-git-docker-proxy-guide/): 解决 Git、Docker、Cursor 与 Claude Code 代理不生效问题。
+- [Mac 平台科学上网终极选型：Surge 5 vs Clash Verge Rev vs Sing-box](https://yunjichang.vip/posts/mac-surge-clash-singbox-comparison/): macOS 主流客户端深度对比与配置指南。
+- [TikTok 运营与外贸跨境防封指南](https://yunjichang.vip/posts/tiktok-ecommerce-residential-ip-guide/): 原生住宅静态 IP 与企业专线选购实战。
+- [Apple TV (tvOS) 科学上网配置全攻略](https://yunjichang.vip/posts/apple-tv-tvos-proxy-setup-guide/): 免软路由实现电视端 YouTube/Netflix 4K HDR 播放。
+- [10054 报错与 DNS 污染治理深度排查指南](https://yunjichang.vip/posts/proxy-connection-reset-dns-troubleshooting/): 节点测速正常但打不开网页的系统性排查方法。
+- [ChatGPT 与 Netflix 4K 流媒体解锁专线机场选购避坑指南](https://yunjichang.vip/posts/chatgpt-netflix-unlock-airport/): 识别广播 IP 与原生解锁节点的核心方法。
+- [2026 主流梯子协议深度解析：VLESS-Reality vs Hysteria 2 vs TUIC](https://yunjichang.vip/posts/vless-hysteria2-tuic-protocols/): 协议原理、延迟与晚高峰表现对比。
+- [Sing-box 全平台通用配置指南](https://yunjichang.vip/posts/sing-box-full-guide/): iOS/Android/Windows/macOS 跨平台核心配置实战。
+- [Clash Verge Rev 客户端配置指南](https://yunjichang.vip/posts/clash-verge-tutorial/): Windows/macOS 快速上手与 TUN 模式说明。
+- [Shadowrocket 小火箭 iOS 教程](https://yunjichang.vip/posts/shadowrocket-ios-tutorial/): iOS 节点导入与规则分流实操。
+- [OpenWrt / iStoreOS 旁路由透明代理实战](https://yunjichang.vip/posts/openwrt-passwall-bypass-gateway/): 家庭局域网设备免客户端分流配置。
+- [IPLC 专线 vs BGP 隧道中转对比](https://yunjichang.vip/posts/iplc-vs-bgp-transit-differences/): 晚高峰与特殊时期稳定性差异原理。

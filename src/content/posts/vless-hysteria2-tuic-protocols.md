@@ -1,11 +1,12 @@
 ---
 title: "2026主流梯子协议深度解析：VLESS-Reality vs Hysteria 2 vs TUIC 延迟与晚高峰对比"
-description: "全面科普现代代理协议技术原理，对比基于 UDP 的 Hysteria 2、TUIC 与基于 TLS 的 VLESS-Reality 在弱网抗丢包、速度吞吐及被阻断概率差异。"
+description: "2026 主流科学上网协议技术横评：深度对比基于 TLS 强伪装的 VLESS-Reality 与基于 QUIC/UDP 拥塞控制的 Hysteria 2、TUIC。从高丢包弱网抗干扰能力、晚高峰单线程速度吞吐、移动端耗电、ISP UDP QoS 限速及被阻断风险五个维度，给出不同场景协议选型建议。"
 pubDate: 2026-10-20
 author: "云机场技术组"
 tags: ["协议科普", "Hysteria2", "VLESS", "晚高峰测速"]
 badge: "硬核深度"
 category: "protocol"
+coverImage: "/images/posts/protocols-comparison-matrix.webp"
 faqs:
   - q: "Hysteria 2 基于 UDP 传输，会被部分地区运营商进行 UDP QoS 限速吗？"
     a: "存在这种可能。部分省份的二级宽带或长城宽带会对国际出口 UDP 流量进行较为严格的限速。如果发现 Hysteria 2 节点速度反常偏低，建议无缝切换为走 TCP 443 伪装的标准 VLESS-Reality 或企业级 IPLC 内网专线。"

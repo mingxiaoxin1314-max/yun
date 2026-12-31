@@ -7,6 +7,8 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.date(),
+    updatedDate: z.date().optional(),
+    coverImage: z.string().optional(),
     author: z.string().default('云机场评测室'),
     tags: z.array(z.string()).default([]),
     badge: z.string().optional(),

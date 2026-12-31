@@ -1,11 +1,12 @@
 ---
-title: "Mac 平台科学上网终极选型：Surge 5 vs Clash Verge Rev vs Sing-box 深度对比与配置指南"
-description: "Mac 电脑用什么科学上网软件最好？深度横向评测 Surge 5、Clash Verge Rev 与 Sing-box 在性能、耗电续航、增强模式接管、分流规则与抓包调试上的差异，附配置实操。"
+title: "Mac 科学上网客户端选型：Surge 5 vs Clash Verge vs Sing-box"
+description: "macOS 平台科学上网客户端终极选型指南！深度横向对比 Surge 5、Clash Verge Rev 与 Sing-box 在内存占用、笔记本耗电续航、增强模式/TUN 接管、分流规则语法、MITM 抓包调试与授权成本上的核心差异，并给出开发、办公与流媒体不同人群的配置实操建议。"
 pubDate: 2026-11-20
 author: "云机场技术组"
 tags: ["Mac科学上网", "Surge5", "ClashVerge", "Sing-box", "客户端选型", "macOS代理"]
 badge: "Mac 专属"
 category: "client"
+coverImage: "/images/posts/mac-surge-clash-singbox.webp"
 faqs:
   - q: "Surge 5 授权价格高达数百元，相比免费开源的 Clash Verge Rev 到底值不值得买？"
     a: "这完全取决于你的使用场景。如果你只是日常翻墙查资料、看 YouTube 4K 或刷推，免费且开箱即用的 Clash Verge Rev 或 Sing-box 已经 100% 够用；但如果你是资深开发者、网络工程师或重度苹果生态用户，需要极其强悍的增强模式 (Enhanced Mode) 接管终端全部底层流量、本地 MitM 抓包解密、脚本重写 (Scripting) 以及跨设备 PONTE 远程无感回连家庭内网，Surge 5 是目前 macOS 平台上无可替代的工业级网络神器。"

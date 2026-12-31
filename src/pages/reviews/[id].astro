@@ -1,0 +1,289 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { airports, type Airport } from '../../data/airports';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('posts');
+  return airports.map((airport) => {
+    const recommendedGuides = airport.recommendedGuideSlugs
+      .map((slug) => allPosts.find((p) => p.id === slug))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+    const otherAirports = airports
+      .filter((a) => a.id !== airport.id)
+      .slice(0, 4);
+
+    return {
+      params: { id: airport.id },
+      props: { airport, recommendedGuides, otherAirports },
+    };
+  });
+}
+
+interface Props {
+  airport: Airport;
+  recommendedGuides: Awaited<ReturnType<typeof getCollection<'posts'>>>;
+  otherAirports: Airport[];
+}
+
+const { airport, recommendedGuides, otherAirports } = Astro.props;
+
+const siteUrl = 'https://yunjichang.vip';
+const canonicalUrl = `${siteUrl}/reviews/${airport.id}/`;
+const ratingValue = Math.max(4.0, Number((4.9 - (airport.rank - 1) * 0.08).toFixed(1)));
+
+const faqs = [
+  {
+    q: `${airport.name}机场值得购买年付吗？`,
+    a: `不建议首次直接年付。${airport.name}建站时间为 ${airport.established || '近期'} 年，行业内任何机场都存在波动与跑路风险，建议先购买月付套餐验证你所在地区宽带的晚高峰速度和稳定性，确认满意后再考虑后续续费。`,
+  },
+  {
+    q: `${airport.name}有专属优惠码吗？怎么使用？`,
+    a: airport.coupon && airport.coupon !== '—'
+      ? `当前站内记录的专属优惠码为【${airport.coupon}】。在结算页面填入优惠码即可核验折扣；请以结账页实时显示价格为准。`
+      : `当前${airport.name}暂无专属优惠码，可关注其轻量月付小包（${airport.price} 起）作为低成本试水或备用。`,
+  },
+  {
+    q: `${airport.name}支持哪些客户端？`,
+    a: `该服务主打 ${airport.protocols.join(' / ')} 协议，兼容 Windows/macOS 的 Clash Verge Rev、Sing-box，以及 iOS 端 Shadowrocket（小火箭）等常见客户端。`,
+  },
+];
+
+const reviewSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Review',
+  'itemReviewed': {
+    '@type': 'Service',
+    'name': `${airport.name} (${airport.lineType})`,
+    'description': airport.tagline,
+  },
+  'author': {
+    '@type': 'Organization',
+    'name': '云机场评测室',
+    'url': siteUrl,
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': '云机场 (yunjichang.vip)',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': `${siteUrl}/og-default.png`,
+    },
+  },
+  'reviewRating': {
+    '@type': 'Rating',
+    'ratingValue': ratingValue,
+    'bestRating': 5,
+    'worstRating': 1,
+  },
+  'reviewBody': airport.reviewSummary,
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    { '@type': 'ListItem', 'position': 1, 'name': '首页', 'item': `${siteUrl}/` },
+    { '@type': 'ListItem', 'position': 2, 'name': '机场评测', 'item': `${siteUrl}/reviews/` },
+    { '@type': 'ListItem', 'position': 3, 'name': `${airport.name}评测`, 'item': canonicalUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map((item) => ({
+    '@type': 'Question',
+    'name': item.q,
+    'acceptedAnswer': {
+      '@type': 'Answer',
+      'text': item.a,
+    },
+  })),
+};
+---
+
+<Layout
+  title={`${airport.name}机场评测 (2026)：测速、优惠码与优缺点 | 云机场`}
+  description={airport.metaDescription}
+  keywords={`${airport.name}, ${airport.name}评测, ${airport.name}怎么样, ${airport.name}优惠码, ${airport.lineType}, 机场推荐`}
+  ogType="article"
+  canonical={canonicalUrl}
+  schema={[reviewSchema, breadcrumbSchema, faqSchema]}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-teal-600 transition-colors">首页</a>
+      <span>/</span>
+      <a href="/reviews/" class="hover:text-teal-600 transition-colors">机场评测</a>
+      <span>/</span>
+      <span class="text-slate-800">{airport.name}评测</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm mb-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200 font-mono">
+          榜单 TOP #{airport.rank}
+        </span>
+        {airport.badge && (
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
+            {airport.badge}
+          </span>
+        )}
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 text-slate-600 border border-slate-200">
+          建站：{airport.established || '未知'}年
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+          综合评分：{ratingValue} / 5.0
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+        2026 {airport.name}机场深度评测：{airport.name}怎么样、值得买吗？
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+        {airport.reviewSummary}
+      </p>
+
+      <!-- Key Metrics -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] text-slate-500">晚高峰带宽</div>
+          <div class="text-base font-black text-emerald-700 font-mono mt-0.5">{airport.speed}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] text-slate-500">参考延迟</div>
+          <div class="text-sm font-bold text-teal-700 font-mono mt-1">{airport.latency}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] text-slate-500">月付起步</div>
+          <div class="text-base font-black text-slate-900 font-mono mt-0.5">{airport.price}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+          <div class="text-[11px] text-amber-800">专属优惠码</div>
+          <div class="text-base font-black text-amber-900 font-mono mt-0.5 select-all">{airport.coupon || '—'}</div>
+        </div>
+      </div>
+
+      <div class="mt-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs sm:text-sm text-slate-700">
+        <strong class="text-slate-900">套餐规格说明：</strong>{airport.packageDetail}
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={`/go/?t=${encodeURIComponent(airport.affBase64)}`}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors shadow-md shadow-teal-600/20"
+        >
+          安全前往 {airport.name} 官网 →
+        </a>
+        <a
+          href="/reviews/"
+          class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition-colors"
+        >
+          返回 10 家横评表
+        </a>
+      </div>
+    </header>
+
+    <!-- Pros & Cons -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200/80">
+        <h2 class="text-lg font-bold text-emerald-900 mb-3">核心优点 (Pros)</h2>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          {airport.pros.map((item) => (
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-amber-50/60 border border-amber-200/80">
+        <h2 class="text-lg font-bold text-amber-900 mb-3">缺点与注意事项 (Cons)</h2>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          {airport.cons.map((item) => (
+            <li class="flex items-start gap-2">
+              <span class="text-amber-700 font-bold mt-0.5">!</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Best For & Unlock -->
+    <section class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-sm mb-8 space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">适合谁买？谁不建议买？</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="font-bold text-teal-800 mb-1">推荐人群</div>
+          <p class="text-slate-600 leading-relaxed">{airport.bestFor}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="font-bold text-slate-800 mb-1">不推荐人群</div>
+          <p class="text-slate-600 leading-relaxed">{airport.avoidIf}</p>
+        </div>
+      </div>
+      <div class="p-4 rounded-xl bg-teal-50/40 border border-teal-200/60 text-sm text-slate-700">
+        <strong class="text-teal-800">流媒体与 AI 解锁提示：</strong>{airport.unlockNote}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-sm mb-8">
+      <h2 class="text-lg font-bold text-slate-900 mb-4">{airport.name}常见问题 (FAQ)</h2>
+      <div class="space-y-3">
+        {faqs.map((faq, idx) => (
+          <details class="group bg-slate-50 border border-slate-200/80 rounded-xl p-4 open:border-teal-500/60 open:bg-teal-50/20">
+            <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none text-sm">
+              <span>Q{idx + 1}. {faq.q}</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2.5">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Guides -->
+    {recommendedGuides.length > 0 && (
+      <section class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-sm mb-8">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">搭配客户端与避坑教程</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          {recommendedGuides.map((post) => (
+            <a
+              href={`/posts/${post.id}/`}
+              class="p-4 rounded-xl bg-slate-50 hover:bg-teal-50/40 border border-slate-200 hover:border-teal-500/50 transition-all"
+            >
+              <div class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug">{post.data.title}</div>
+              <div class="text-[11px] text-teal-600 font-semibold mt-2">阅读教程 →</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Other Airports -->
+    <section class="p-6 sm:p-7 rounded-2xl bg-slate-50 border border-slate-200">
+      <h2 class="text-base font-bold text-slate-900 mb-4">同榜单其他机场评测对比</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {otherAirports.map((a) => (
+          <a
+            href={`/reviews/${a.id}/`}
+            class="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-teal-500/60 transition-all"
+          >
+            <div class="text-[10px] font-mono text-slate-400">TOP #{a.rank}</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">{a.name}</div>
+            <div class="text-xs text-teal-700 font-mono mt-1">{a.price}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>

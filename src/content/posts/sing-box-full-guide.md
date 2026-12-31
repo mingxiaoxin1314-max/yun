@@ -1,11 +1,12 @@
 ---
 title: "Sing-box 全平台通用配置指南与订阅转换实战 (iOS/Android/Windows/macOS)"
-description: "深度介绍新一代通用代理核心 Sing-box 的安装使用、JSON 规则配置、机场订阅拉取及 Tun 模式透明代理设置，告别臃肿客户端。"
+description: "面向多设备玩家的 Sing-box 全平台通用代理核心配置实战（覆盖 iOS、Android、Windows、macOS）。详解官方客户端安装、JSON 入站/出站与路由分流规则结构、机场订阅转换与自动更新、Hysteria 2/VLESS 新协议适配及 TUN 透明代理设置，告别臃肿卡顿客户端。"
 pubDate: 2026-09-15
 author: "云机场技术组"
 tags: ["Sing-box", "跨平台", "客户端教程", "通用核心", "Hysteria2"]
 badge: "新一代核心"
 category: "client"
+coverImage: "/images/posts/sing-box-core-architecture.webp"
 faqs:
   - q: "Sing-box 相比 Clash Verge 核心最大的优势是什么？"
     a: "核心优势在于代码极度轻量与内存占用极低。Sing-box 纯 Go 语言开发，不依赖 Chromium 渲染环境，常驻内存仅约 20MB；同时对最新抗封锁协议（如 Reality 握手特征、Hysteria 2、TUIC v5）的社区适配和修复响应速度全网最快。"

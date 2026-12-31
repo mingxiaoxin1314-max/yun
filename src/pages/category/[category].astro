@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const categoryMeta = {
+    client: {
+      name: '客户端教程',
+      headline: '全平台科学上网客户端配置教程',
+      description: '云机场客户端教程专题：汇总 Windows、macOS、iOS 与 Android 平台 Clash Verge Rev、Sing-box、Shadowrocket 小火箭、Surge 5 以及终端/WSL2 代理配置实战，覆盖订阅导入、TUN 虚拟网卡接管与常见断流报错排查。',
+      intro: '覆盖主流桌面端、移动端与开发者终端环境，按步骤拆解客户端选型、内核切换、订阅导入与分流规则调优。',
+      keywords: '客户端教程, Clash Verge Rev教程, Shadowrocket教程, Sing-box教程, Surge5, WSL2代理',
+    },
+    protocol: {
+      name: '协议原理',
+      headline: '科学上网协议与专线架构深度解析',
+      description: '云机场协议原理与线路架构专题：深度对比 VLESS-Reality、Hysteria 2 与 TUIC 协议在弱网抗丢包、延迟吞吐和抗封锁上的差异，系统拆解 IPLC/IEPL 内网专线与 BGP 公网隧道中转的本质区别及真假专线避坑判断方法。',
+      intro: '从传输层与路由层理解为什么晚高峰会卡顿、不同协议适合什么宽带环境，以及如何识别虚假专线宣传。',
+      keywords: '协议原理, VLESS-Reality, Hysteria2, TUIC, IPLC专线, BGP中转',
+    },
+    unlock: {
+      name: '流媒体与 AI',
+      headline: 'ChatGPT / Claude / Netflix 4K 与跨境解锁专题',
+      description: '云机场流媒体与 AI 解锁专题：详解如何判断原生住宅 IP 与广播/机房 IP 欺诈分，解决 ChatGPT、Claude 封号受限与 Netflix 非自制剧解锁失败问题，并覆盖 TikTok 跨境运营防关联与 Apple TV 4K HDR 观影实战。',
+      intro: '聚焦对 IP 纯净度敏感的高价值场景：AI 大模型对话、流媒体 4K/杜比视界观影与跨境电商账号防风控。',
+      keywords: '流媒体解锁, ChatGPT解锁, Netflix4K, 原生住宅IP, TikTok防封, AppleTV代理',
+    },
+    router: {
+      name: '软路由与进阶',
+      headline: '软路由旁路由与家庭局域网透明代理实战',
+      description: '云机场软路由与进阶专题：详解工控机、迷你主机部署 OpenWrt / iStoreOS 旁路由与 Passwall 透明代理完整步骤，涵盖静态 IP 设置、DHCP 防冲突、国内直连分流规则以及电视、游戏主机等家庭设备无感科学上网配置指南。',
+      intro: '面向家庭多设备与极客玩家，解决电视盒子、游戏主机等不便安装客户端设备的全局无感分流问题。',
+      keywords: '软路由, OpenWrt, iStoreOS, 旁路由, Passwall, 透明代理',
+    },
+  } as const;
+
+  type CategoryKey = keyof typeof categoryMeta;
+  const allPosts = await getCollection('posts');
+  allPosts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+  return (Object.keys(categoryMeta) as CategoryKey[]).map((key) => ({
+    params: { category: key },
+    props: {
+      categoryKey: key,
+      meta: categoryMeta[key],
+      posts: allPosts.filter((p) => (p.data.category || 'client') === key),
+      allCategories: (Object.keys(categoryMeta) as CategoryKey[]).map((k) => ({
+        key: k,
+        name: categoryMeta[k].name,
+        count: allPosts.filter((p) => (p.data.category || 'client') === k).length,
+      })),
+    },
+  }));
+}
+
+const { categoryKey, meta, posts, allCategories } = Astro.props;
+const siteUrl = 'https://yunjichang.vip';
+const canonicalUrl = `${siteUrl}/category/${categoryKey}/`;
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  'name': `${meta.headline} - 云机场`,
+  'description': meta.description,
+  'url': canonicalUrl,
+  'mainEntity': {
+    '@type': 'ItemList',
+    'itemListElement': posts.map((post, idx) => ({
+      '@type': 'ListItem',
+      'position': idx + 1,
+      'name': post.data.title,
+      'url': `${siteUrl}/posts/${post.id}/`,
+    })),
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    { '@type': 'ListItem', 'position': 1, 'name': '首页', 'item': `${siteUrl}/` },
+    { '@type': 'ListItem', 'position': 2, 'name': '技术专栏库', 'item': `${siteUrl}/posts/` },
+    { '@type': 'ListItem', 'position': 3, 'name': meta.name, 'item': canonicalUrl },
+  ],
+};
+---
+
+<Layout
+  title={`${meta.headline} | 云机场`}
+  description={meta.description}
+  keywords={meta.keywords}
+  canonical={canonicalUrl}
+  schema={[collectionSchema, breadcrumbSchema]}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-teal-50/50 via-white to-slate-50 py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <nav class="flex justify-center items-center gap-2 text-xs text-slate-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-teal-600 transition-colors">首页</a>
+        <span>/</span>
+        <a href="/posts/" class="hover:text-teal-600 transition-colors">技术专栏库</a>
+        <span>/</span>
+        <span class="text-slate-800 font-medium">{meta.name}</span>
+      </nav>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-50 border border-teal-200/80 text-teal-800 mb-4 font-mono">
+        TOPIC CLUSTER: {categoryKey.toUpperCase()}
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+        {meta.headline}
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        {meta.intro}
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <!-- Category Switcher -->
+    <div class="flex flex-wrap gap-2 mb-10 pb-6 border-b border-slate-200">
+      <a
+        href="/posts/"
+        class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-teal-500/60 hover:text-teal-700 transition-all"
+      >
+        全部专栏
+      </a>
+      {allCategories.map((cat) => (
+        <a
+          href={`/category/${cat.key}/`}
+          class={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${cat.key === categoryKey ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-500/60 hover:text-teal-700'}`}
+        >
+          {cat.name} ({cat.count})
+        </a>
+      ))}
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {posts.map((post) => (
+        <article class="group bg-white border border-slate-200/90 rounded-2xl p-6 hover:border-teal-500/70 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              {post.data.badge && (
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200/80">
+                  {post.data.badge}
+                </span>
+              )}
+              <time class="text-[11px] text-slate-400 font-mono" datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toISOString().slice(0, 10)}
+              </time>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900 group-hover:text-teal-600 transition-colors leading-snug">
+              <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+            </h2>
+            <p class="text-xs text-slate-600 mt-2.5 line-clamp-3 leading-relaxed">
+              {post.data.description}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-400 text-[11px]">作者: {post.data.author}</span>
+            <a href={`/posts/${post.id}/`} class="text-teal-600 font-bold group-hover:text-teal-700">
+              阅读全文 →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>

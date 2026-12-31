@@ -5,21 +5,47 @@ import Layout from '../../layouts/Layout.astro';
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
   posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-  return posts.map((post, index) => ({
-    params: { id: post.id },
-    props: { 
-      post,
-      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
-      nextPost: index > 0 ? posts[index - 1] : null,
-      relatedPosts: posts.filter((p) => p.id !== post.id),
-    },
-  }));
+  return posts.map((post, index) => {
+    const postTags = new Set(post.data.tags.map((t) => t.toLowerCase()));
+    const relatedPosts = posts
+      .filter((p) => p.id !== post.id)
+      .map((candidate) => {
+        let score = 0;
+        if (post.data.category && candidate.data.category === post.data.category) {
+          score += 3;
+        }
+        for (const tag of candidate.data.tags) {
+          if (postTags.has(tag.toLowerCase())) {
+            score += 1;
+          }
+        }
+        return { post: candidate, score };
+      })
+      .sort((a, b) => b.score - a.score || b.post.data.pubDate.getTime() - a.post.data.pubDate.getTime())
+      .slice(0, 4)
+      .map((item) => item.post);
+
+    return {
+      params: { id: post.id },
+      props: {
+        post,
+        prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+        nextPost: index > 0 ? posts[index - 1] : null,
+        relatedPosts,
+      },
+    };
+  });
 }
 
 const { post, prevPost, nextPost, relatedPosts } = Astro.props;
 const { Content } = await render(post);
 
-const canonicalUrl = `https://yunjichang.vip/posts/${post.id}/`;
+const siteUrl = 'https://yunjichang.vip';
+const canonicalUrl = `${siteUrl}/posts/${post.id}/`;
+const modifiedDate = post.data.updatedDate || post.data.pubDate;
+const coverImageUrl = post.data.coverImage
+  ? (post.data.coverImage.startsWith('http') ? post.data.coverImage : `${siteUrl}${post.data.coverImage}`)
+  : `${siteUrl}/og-default.png`;
 
 // Schema.org BlogPosting
 const articleSchema = {
@@ -27,8 +53,9 @@ const articleSchema = {
   '@type': 'BlogPosting',
   'headline': post.data.title,
   'description': post.data.description,
+  'image': [coverImageUrl],
   'datePublished': post.data.pubDate.toISOString(),
-  'dateModified': post.data.pubDate.toISOString(),
+  'dateModified': modifiedDate.toISOString(),
   'mainEntityOfPage': {
     '@type': 'WebPage',
     '@id': canonicalUrl,
@@ -36,14 +63,14 @@ const articleSchema = {
   'author': {
     '@type': 'Organization',
     'name': post.data.author || '云机场评测室',
-    'url': 'https://yunjichang.vip'
+    'url': siteUrl
   },
   'publisher': {
     '@type': 'Organization',
     'name': '云机场 (yunjichang.vip)',
     'logo': {
       '@type': 'ImageObject',
-      'url': 'https://yunjichang.vip/favicon.svg'
+      'url': `${siteUrl}/og-default.png`
     }
   }
 };
@@ -93,11 +120,13 @@ const finalSchemas = faqSchema
 ---
 
 <Layout 
-  title={`${post.data.title} - 云机场 (yunjichang.vip)`}
+  title={`${post.data.title} | 云机场`}
   description={post.data.description}
   keywords={`${post.data.tags.join(', ')}, 机场推荐, 梯子, 科学上网, 云机场`}
   ogType="article"
+  ogImage={coverImageUrl}
   publishedTime={post.data.pubDate.toISOString()}
+  modifiedTime={modifiedDate.toISOString()}
   canonical={canonicalUrl}
   schema={finalSchemas}
 >
@@ -106,7 +135,7 @@ const finalSchemas = faqSchema
     <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6" aria-label="Breadcrumb">
       <a href="/" class="hover:text-teal-600 transition-colors">首页</a>
       <span>/</span>
-      <a href="/#tutorials" class="hover:text-teal-600 transition-colors">评测与教程</a>
+      <a href="/posts/" class="hover:text-teal-600 transition-colors">评测专栏</a>
       <span>/</span>
       <span class="text-slate-800 truncate max-w-xs sm:max-w-md">{post.data.title}</span>
     </nav>
@@ -140,6 +169,23 @@ const finalSchemas = faqSchema
           </span>
         ))}
       </div>
+
+      {post.data.coverImage && (
+        <figure class="mt-6 overflow-hidden rounded-2xl border border-slate-200 shadow-sm bg-slate-900">
+          <img
+            src={post.data.coverImage}
+            alt={post.data.title}
+            width="1200"
+            height="630"
+            loading="eager"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+          <figcaption class="px-4 py-2 text-[11px] text-slate-400 bg-slate-900/95 border-t border-slate-800">
+            原创技术结构示意图（不含合成测速跑分数据）• 云机场 (yunjichang.vip)
+          </figcaption>
+        </figure>
+      )}
     </header>
 
     <!-- Article Body -->
@@ -250,7 +296,7 @@ const finalSchemas = faqSchema
               🔗 关联专栏矩阵与技术延伸
             </h3>
           </div>
-          <a href="/#tutorials" class="text-xs text-teal-600 hover:text-teal-700 font-semibold flex items-center gap-1">
+          <a href="/posts/" class="text-xs text-teal-600 hover:text-teal-700 font-semibold flex items-center gap-1">
             <span>全部专栏</span>
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />

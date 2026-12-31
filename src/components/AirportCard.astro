@@ -1,6 +1,7 @@
 ---
 interface Props {
   rank: number;
+  id?: string;
   name: string;
   tagline: string;
   badge?: string;
@@ -9,7 +10,7 @@ interface Props {
   protocols: string[];
   price: string;
   features: string[];
-  affUrl: string;
+  affBase64: string;
   coupon?: string;
   established?: string;
   packageDetail?: string;
@@ -18,6 +19,7 @@ interface Props {
 
 const {
   rank,
+  id,
   name,
   tagline,
   badge,
@@ -26,7 +28,7 @@ const {
   protocols,
   price,
   features,
-  affUrl,
+  affBase64,
   coupon,
   established,
   packageDetail,
@@ -132,16 +134,26 @@ const defaultRankColor = 'bg-slate-100 text-slate-700 font-bold';
     </div>
   </div>
 
-  <!-- Action Button with strict compliance attributes -->
-  <a 
-    href={affUrl}
-    target="_blank"
-    rel="nofollow sponsored noopener noreferrer"
-    class="w-full mt-4 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-teal-600 text-white text-center font-bold text-xs transition-all flex items-center justify-center gap-2 group/btn shadow-sm"
-  >
-    <span>直达官网测速与选购</span>
-    <svg class="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-    </svg>
-  </a>
+  <!-- Action Buttons with Base64 safe redirect & strict compliance attributes -->
+  <div class="mt-4 flex flex-col gap-2">
+    <a 
+      href={`/go/?t=${encodeURIComponent(affBase64)}`}
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-teal-600 text-white text-center font-bold text-xs transition-all flex items-center justify-center gap-2 group/btn shadow-sm"
+    >
+      <span>直达官网测速与选购</span>
+      <svg class="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
+    {id && (
+      <a
+        href={`/reviews/${id}/`}
+        class="w-full py-2 px-4 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 text-center font-semibold text-xs transition-all"
+      >
+        查看 {name} 深度评测 →
+      </a>
+    )}
+  </div>
 </div>

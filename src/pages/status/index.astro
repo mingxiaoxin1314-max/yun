@@ -1,0 +1,200 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { airports } from '../../data/airports';
+
+const canonicalUrl = 'https://yunjichang.vip/status/';
+
+const warningTypes = [
+  {
+    title: '超低价包年 / 永久无限流量噱头',
+    risk: '极高风险',
+    desc: '所谓“9.9 元包年”“永久不限速”本质上无法覆盖服务器与专线带宽成本，绝大多数靠拉新资金池维持，短则数周长则数月关站跑路。',
+  },
+  {
+    title: '传统欧美大牌商业 VPN（国内直连失效）',
+    risk: '高失效风险',
+    desc: '许多海外主流 VPN 在国内公网环境下长期被精准阻断或限速，且缺乏中文节点优化与灵活分流，购买前务必核实本地真实可用性。',
+  },
+  {
+    title: '来路不明的免费第三方在线订阅转换',
+    risk: '隐私泄密风险',
+    desc: '将机场订阅链接提交至陌生公开转换后端，可能导致节点密码、订阅额度被盗用甚至被篡改分流规则，建议在客户端本地处理或使用可信开源方案。',
+  },
+  {
+    title: '强制要求下载闭源未知来源客户端',
+    risk: '安全风险',
+    desc: '优质机场均支持 Clash Verge Rev、Sing-box、Shadowrocket 等开源/主流通用客户端；强制安装未知 APK/EXE 存在木马与流量劫持隐患。',
+  },
+];
+
+const runawaySignals = [
+  'Telegram 群组突然全员禁言、删除历史消息或长时间无管理回复',
+  '工单系统超过 72 小时无人处理，节点大面积超时但无维护公告',
+  '日常正常运营期间突然推出“充 1 送 2 / 三年付 1 折”等异常清仓活动',
+  '强制下线原有月付套餐，仅保留高额季度/年付或单一不可逆转账渠道',
+  '官网域名与订阅域名频繁失联且未提前发布备用防失联地址',
+];
+
+const faqs = [
+  {
+    q: '怎么判断一个机场是不是快要跑路了？',
+    a: '重点观察 5 个信号：异常超低价多年付促销、强制取消月付、频道禁言、工单失联和节点长期大面积标红无公告。只要同时出现 2 项以上，立即停止续费并启用备用订阅。',
+  },
+  {
+    q: '遇到主力机场失联怎么办？',
+    a: '日常务必遵循“一主一备”策略：主力使用月付 IPLC/IEPL 专线，同时常备一家低门槛月付小包或按量不过期备用订阅，避免单点失联影响工作与联系。',
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    { '@type': 'ListItem', 'position': 1, 'name': '首页', 'item': 'https://yunjichang.vip/' },
+    { '@type': 'ListItem', 'position': 2, 'name': '机场状态与避坑黑名单', 'item': canonicalUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map((item) => ({
+    '@type': 'Question',
+    'name': item.q,
+    'acceptedAnswer': { '@type': 'Answer', 'text': item.a },
+  })),
+};
+---
+
+<Layout
+  title="机场存活状态观察与跑路避坑指南 (2026) | 云机场"
+  description="云机场 2026 机场存活状态跟踪与跑路风险避坑指南：汇总当前榜单 10 家机场的编辑记录状态与建站周期观察，明确点名超低价包年、传统直连 VPN 失效、第三方订阅转换泄密与闭源客户端等 4 类高危陷阱，并附跑路前 5 大预警信号自查清单。"
+  keywords="机场跑路, 机场黑名单, 机场存活状态, 跑路预警, 梯子避坑, 月付防跑路, yunjichang.vip"
+  canonical={canonicalUrl}
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-amber-50/50 via-white to-slate-50 py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <nav class="flex justify-center items-center gap-2 text-xs text-slate-500 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-teal-600 transition-colors">首页</a>
+        <span>/</span>
+        <span class="text-slate-800 font-medium">机场状态与避坑指南</span>
+      </nav>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-50 border border-amber-200 text-amber-800 mb-4 font-mono">
+        STATUS &amp; RISK RADAR
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+        机场存活状态观察与 <span class="text-amber-700">跑路避坑指南</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        行业内没有永远不波动、不跑路的机场。本页集中记录当前榜单建站周期与观察状态，并公开整理高危陷阱类型与跑路预警信号，帮助你把试错风险降到最低。
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+    <!-- Status Table -->
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-100">
+        <h2 class="text-xl font-bold text-slate-900">榜单 10 家机场风险观察表</h2>
+        <p class="text-xs text-slate-500 mt-1">
+          说明：以下为站内编辑定期核查记录与风险等级提示（不代表 100% 永不波动），请始终优先月付或季付。
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+            <tr>
+              <th class="py-3 px-4 font-bold">机场名称</th>
+              <th class="py-3 px-4 font-bold">建站年份</th>
+              <th class="py-3 px-4 font-bold">线路类型</th>
+              <th class="py-3 px-4 font-bold">观察状态</th>
+              <th class="py-3 px-4 font-bold">建议策略</th>
+              <th class="py-3 px-4 font-bold">详情</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {airports.map((a) => {
+              const isNew = a.established === '2026';
+              return (
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                  <td class="py-3 px-4 font-bold text-slate-900">
+                    <a href={`/reviews/${a.id}/`} class="hover:text-teal-600">{a.name}</a>
+                  </td>
+                  <td class="py-3 px-4 font-mono text-slate-600">{a.established || '—'}</td>
+                  <td class="py-3 px-4 text-slate-600">{a.lineType}</td>
+                  <td class="py-3 px-4">
+                    {isNew ? (
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                        新站观察期
+                      </span>
+                    ) : (
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        正常记录
+                      </span>
+                    )}
+                  </td>
+                  <td class="py-3 px-4 text-slate-600">
+                    {isNew ? '仅建议小包月付试水' : '优先月付 / 备第二订阅'}
+                  </td>
+                  <td class="py-3 px-4">
+                    <a href={`/reviews/${a.id}/`} class="text-teal-600 hover:text-teal-700 font-bold">评测 →</a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- High Risk Types -->
+    <section>
+      <h2 class="text-xl font-bold text-slate-900 mb-5">明确不建议碰的 4 类高危陷阱</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {warningTypes.map((w) => (
+          <div class="p-6 rounded-2xl bg-white border border-amber-200/80 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-slate-900">{w.title}</h3>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                {w.risk}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{w.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Runaway Checklist -->
+    <section class="p-6 sm:p-8 rounded-2xl bg-slate-900 text-slate-100">
+      <h2 class="text-xl font-bold text-white mb-4">跑路前 5 大典型预警信号自查表</h2>
+      <ul class="space-y-3 text-sm text-slate-200">
+        {runawaySignals.map((sig, idx) => (
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 shrink-0">
+              0{idx + 1}
+            </span>
+            <span class="leading-relaxed">{sig}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-sm">
+      <h2 class="text-lg font-bold text-slate-900 mb-4">防跑路与备用策略 FAQ</h2>
+      <div class="space-y-3">
+        {faqs.map((faq, idx) => (
+          <details class="group bg-slate-50 border border-slate-200/80 rounded-xl p-4 open:border-teal-500/60">
+            <summary class="flex justify-between items-center font-bold text-slate-900 cursor-pointer list-none text-sm">
+              <span>Q{idx + 1}. {faq.q}</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2.5">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>

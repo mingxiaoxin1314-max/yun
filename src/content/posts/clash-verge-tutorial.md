@@ -1,11 +1,12 @@
 ---
 title: "2026 最新 Clash Verge Rev 客户端配置指南 | Windows/macOS 科学上网极速上手"
-description: "详细图文介绍 Clash Verge Rev 客户端下载、内核配置、机场订阅导入、Tun 模式虚拟网卡分流设置与常见 DNS 泄漏防范技巧。"
+description: "2026 最新 Clash Verge Rev (Mihomo 内核) Windows/macOS 客户端上手指南！完整覆盖软件下载与内核切换、机场订阅安全导入、规则/全局模式区分、TUN 虚拟网卡透明接管配置、常见 DNS 泄漏防范以及订阅拉取失败排查，新手也能 3 分钟稳定科学上网。"
 pubDate: 2026-08-10
 author: "云机场技术组"
 tags: ["Clash", "客户端教程", "梯子配置", "Tun模式"]
 badge: "新手必备"
 category: "client"
+coverImage: "/images/posts/clash-verge-setup-flow.webp"
 faqs:
   - q: "开启 Tun 虚拟网卡模式需要每次开机都以管理员权限启动吗？"
     a: "不需要。在「设置 - 服务模式 (Service Mode)」中点击安装小图标并授权一次管理员权限后，系统会注册一个后台守护服务，后续即使普通用户开机启动也能免提权无缝开启 Tun 网卡。"
@@ -63,7 +64,7 @@ faqs:
 
 ## 五、常见报错与排错自查
 
-- **订阅拉取失败 (Network Error)**：检查本地电脑时间是否与北京时间一致，差几秒可能导致 TLS 证书校验失败；或开启热点重试。
+- **订阅拉取失败 (Network Error)**：检查本地电脑时间是否与北京时间一致，差几秒可能导致 TLS 证书校验失败；或开启热点重试。更完整的 403 / 空配置 / 全部 Timeout 排查步骤请看 [Clash Verge Rev 订阅导入失败、报错 403 与节点全部 Timeout 排查手册](/posts/clash-subscription-import-error-fix/)。
 - **节点延时正常但打不开网页（10054 / Connection Reset）**：多半是系统代理未正确接管、DNS 污染或浏览器自带 DoH 干扰，详细分步排查方案请参考 [节点测速正常但打不开网页？10054 报错与 DNS 污染治理深度排查指南](/posts/proxy-connection-reset-dns-troubleshooting/)。
 
 ---

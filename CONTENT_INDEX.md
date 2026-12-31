@@ -1,14 +1,17 @@
 # CONTENT_INDEX.md - 云机场 (yunjichang.vip) 全站文章索引
 
 > 本文件由脚本 `scripts/gen-index.js` 自动维护。每次新增、更新文章后必须重新执行该脚本更新索引。
-> 统计：当前收录文章共 **12** 篇 | 最后索引时间：2026-12-01
+> 统计：当前收录文章共 **15** 篇 | 最后索引时间：2026-12-31
 
 ## 📚 全站文章索引清单（按发布日期倒序）
 
-- [2026-12-01] [Windows 终端与 WSL2 科学上网全攻略：解决 Git、Docker、Cursor 与 Claude Code 代理不生效问题](/posts/windows-terminal-wsl2-git-docker-proxy-guide/) | 关键词: WSL2科学上网, 终端代理, Git代理, Docker代理, TUN模式, Cursor
-- [2026-11-20] [Mac 平台科学上网终极选型：Surge 5 vs Clash Verge Rev vs Sing-box 深度对比与配置指南](/posts/mac-surge-clash-singbox-comparison/) | 关键词: Mac科学上网, Surge5, ClashVerge, Sing-box, 客户端选型, macOS代理
+- [2026-12-28] [Clash Verge Rev 订阅导入失败、报错 403 与节点全部 Timeout 排查手册](/posts/clash-subscription-import-error-fix/) | 关键词: Clash Verge, 订阅导入失败, 403报错, Timeout排查, 故障排查
+- [2026-12-24] [按量计费与不限时备用机场怎么选？主力 + 冷备双订阅防失联方案](/posts/pay-as-you-go-backup-airport-guide/) | 关键词: 备用机场, 按量计费, 防失联, 双订阅, 避坑指南
+- [2026-12-20] [2026 便宜月付机场推荐与 15 元内入门专线选购指南（避坑实测逻辑）](/posts/cheap-monthly-airport-guide/) | 关键词: 便宜机场, 月付机场, 高性价比, 新手避坑, IPLC专线
+- [2026-12-01] [Windows 终端与 WSL2 代理攻略：Git/Docker/Cursor/Claude 排查](/posts/windows-terminal-wsl2-git-docker-proxy-guide/) | 关键词: WSL2科学上网, 终端代理, Git代理, Docker代理, TUN模式, Cursor
+- [2026-11-20] [Mac 科学上网客户端选型：Surge 5 vs Clash Verge vs Sing-box](/posts/mac-surge-clash-singbox-comparison/) | 关键词: Mac科学上网, Surge5, ClashVerge, Sing-box, 客户端选型, macOS代理
 - [2026-11-15] [TikTok 运营与外贸跨境防封指南：原生住宅静态 IP 与企业专线选购实战](/posts/tiktok-ecommerce-residential-ip-guide/) | 关键词: TikTok运营, 外贸跨境, 防关联, 原生住宅IP, 静态ISP, 出海专线
-- [2026-11-10] [Apple TV (tvOS) 科学上网配置全攻略：免软路由实现电视端 YouTube/Netflix 4K HDR 极速播放](/posts/apple-tv-tvos-proxy-setup-guide/) | 关键词: AppleTV, tvOS, 电视端科学上网, Shadowrocket, Netflix4K, 家庭影院
+- [2026-11-10] [Apple TV (tvOS) 科学上网攻略：免软路由看 YouTube/Netflix 4K](/posts/apple-tv-tvos-proxy-setup-guide/) | 关键词: AppleTV, tvOS, 电视端科学上网, Shadowrocket, Netflix4K, 家庭影院
 - [2026-11-06] [节点测速正常但打不开网页？10054 报错与 DNS 污染治理深度排查指南](/posts/proxy-connection-reset-dns-troubleshooting/) | 关键词: 故障排查, 10054报错, DNS污染, Fake-IP, Tun模式, Clash报错
 - [2026-11-02] [ChatGPT 与 Netflix 4K 流媒体解锁专线机场选购避坑指南 (2026实测)](/posts/chatgpt-netflix-unlock-airport/) | 关键词: 流媒体解锁, ChatGPT专线, 机场推荐, IPLC专线
 - [2026-10-20] [2026主流梯子协议深度解析：VLESS-Reality vs Hysteria 2 vs TUIC 延迟与晚高峰对比](/posts/vless-hysteria2-tuic-protocols/) | 关键词: 协议科普, Hysteria2, VLESS, 晚高峰测速
